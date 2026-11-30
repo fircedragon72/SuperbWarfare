@@ -21,6 +21,10 @@ import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import kotlin.math.max
 
+import dev.ftb.mods.ftbteams.api.FTBTeamsAPI
+import net.minecraft.server.level.ServerPlayer
+
+
 /**
  * 防御塔 AI 系统，负责索敌、威胁评估、目标优先级排序与目标锁定。
  *
@@ -86,6 +90,18 @@ class TowerAI(private val tower: AutoAimableEntity) {
                 if (TDMSavedData.enabledTDM(passenger)) return true
             }
 
+            // Protect players who share the owner's FTB team
+if (!tower.level().isClientSide &&
+    owner is ServerPlayer &&
+    target is ServerPlayer &&
+    FTBTeamsAPI.api().isManagerLoaded()
+) {
+    val manager = FTBTeamsAPI.api().getManager()
+
+    if (manager.arePlayersInSameTeam(owner.uuid, target.uuid)) {
+        return false
+    }
+}
             // 友方检查（包含同队、同主人、载具驾驶员同队等）
             if (SeekTool.IS_FRIENDLY.test(owner, target)) return false
             if (SeekTool.IS_FRIENDLY.test(tower, target)) return false
