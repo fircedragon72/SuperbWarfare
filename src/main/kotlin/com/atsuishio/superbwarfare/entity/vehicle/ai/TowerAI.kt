@@ -73,7 +73,7 @@ class TowerAI(private val tower: AutoAimableEntity) {
             val owner = tower.owner ?: return false
 
             // 目标没有队伍信息 → 无法判定，不视为敌对
-            if (target.team == null && target !is Enemy) return false
+            if (target.team == null && target !is Enemy && target !is Player) return false
 
             // 敌对生物（僵尸/骷髅等）始终敌对
             if (target is Enemy && target is LivingEntity && target.health > 0) return true
