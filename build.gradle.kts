@@ -273,7 +273,7 @@ dependencies {
     jijImplement("com.sighs:ApricityUI-forge-1.20.1:1.3.0")
 
     // 可选 mod 依赖
-
+modCompileOnly("dev.ftb.mods:ftb-teams-forge:2001.3.2")
     // 加速渲染
     modCompileOnly("curse.maven:accelerated-rendering-1314021:7342975")
 
